@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hacker's Forest - Innovate. Create. Grow.</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90' font-weight='bold' fill='%234ade80'%3EH%3C/text%3E%3C/svg%3E">
+    <script src="https://cdn-tailwindcss.vercel.app/"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0a0a0a;
+            color: #e5e5e5;
+            overflow-x: hidden;
+            transition: background-color 0.8s ease-in-out;
+        }
+        .parallax-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background-size: cover;
+            background-position: center;
+            z-index: -10;
+            transition: opacity 0.8s ease-in-out, transform 0.4s ease-out;
+        }
+        #bg-1 { background-image: url('https://images.unsplash.com/photo-1448375240586-882707db888b?q=80&w=2070&auto=format&fit=crop'); z-index: -10; }
+        #bg-2 { background-image: url('https://images.unsplash.com/photo-1476231682828-37e571bc172f?q=80&w=1974&auto=format&fit=crop'); z-index: -9; opacity: 0; }
+        #bg-3 { background-image: url('https://images.unsplash.com/photo-1501854140801-50d01698950b?q=80&w=1950&auto=format&fit=crop'); z-index: -8; opacity: 0; }
+        
+        .hero-text {
+            text-shadow: 0px 4px 12px rgba(0,0,0,0.8);
+        }
+        .gradient-text {
+            background: linear-gradient(45deg, #4ade80, #22c55e);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .section-card {
+            background-color: rgba(10, 10, 10, 0.8);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .scroll-reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+        .scroll-reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .reveal-delay-1 { transition-delay: 0.1s; }
+        .reveal-delay-2 { transition-delay: 0.2s; }
+        .reveal-delay-3 { transition-delay: 0.3s; }
+        .reveal-delay-4 { transition-delay: 0.4s; }
+        .reveal-delay-5 { transition-delay: 0.5s; }
+        .reveal-delay-6 { transition-delay: 0.6s; }
+        .reveal-delay-7 { transition-delay: 0.7s; }
+
+        .form-input {
+            background-color: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+        }
+        .form-input:focus {
+            background-color: rgba(255, 255, 255, 0.1);
+            border-color: #22c55e;
+            box-shadow: 0 0 15px rgba(34, 197, 94, 0.3);
+        }
+        .submit-btn {
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(45deg, #22c55e, #15803d);
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 20px rgba(34, 197, 94, 0.4);
+        }
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(34, 197, 94, 0.6);
+        }
+        .submit-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+            transition: left 0.6s ease;
+        }
+        .submit-btn:hover::before {
+            left: 100%;
+        }
+        nav {
+            background-color: rgba(10, 10, 10, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .track-card {
+            background-color: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 1rem;
+            padding: 2rem;
+            text-align: center;
+            transition: transform 0.3s ease, background-color 0.3s ease;
+        }
+        .track-card:hover {
+            transform: translateY(-8px);
+            background-color: rgba(255, 255, 255, 0.07);
+        }
+        .track-card svg {
+            width: 3.5rem;
+            height: 3.5rem;
+            margin: 0 auto;
+            color: #4ade80;
+        }
+        .timeline-container {
+            position: relative;
+            padding-left: 2rem;
+        }
+        .timeline-container::before {
+            content: '';
+            position: absolute;
+            left: 7px;
+            top: 10px;
+            bottom: 10px;
+            width: 2px;
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+        #nav-logo svg {
+            transition: transform 0.5s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+        }
+        #nav-logo:hover svg {
+            transform: rotate(15deg) scale(1.1);
+        }
+        .countdown-container {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 2rem;
+            margin-bottom: 2rem;
+        }
+        .countdown-item {
+            background-color: rgba(0, 0, 0, 0.3);
+            border-radius: 0.5rem;
+            padding: 1rem;
+            min-width: 90px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .countdown-item span {
+            display: block;
+        }
+        .countdown-item .number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            line-height: 1;
+            color: #4ade80;
+        }
+        .countdown-item .label {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            color: #a0aec0;
+            margin-top: 0.5rem;
+        }
+        .date-card {
+            background-color: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 1rem;
+            padding: 2rem;
+            text-align: center;
+        }
+        .date-number {
+            font-size: 5rem;
+            font-weight: 900;
+            line-height: 1;
+            background: linear-gradient(45deg, #4ade80, #22c55e);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Parallax Backgrounds -->
+    <div id="bg-1" class="parallax-bg"></div>
+    <div id="bg-2" class="parallax-bg"></div>
+    <div id="bg-3" class="parallax-bg"></div>
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 z-50">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#home" id="nav-logo" class="relative block w-10 h-10">
+                <!-- Tree SVG -->
+                <svg class="absolute inset-0 w-full h-full text-green-400" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 22V10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M5 12.5L12 8l7 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M5 17.5l7-4.5 7 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M19 12.5V8.5C19 6.57 16.5 5 12 5S5 6.57 5 8.5v4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </a>
+            <div class="hidden md:flex space-x-8">
+                <a href="#home" class="text-gray-300 hover:text-green-400 transition-colors duration-300">Home</a>
+                <a href="#about" class="text-gray-300 hover:text-green-400 transition-colors duration-300">About</a>
+                <a href="#tracks" class="text-gray-300 hover:text-green-400 transition-colors duration-300">Tracks</a>
+                <a href="#schedule" class="text-gray-300 hover:text-green-400 transition-colors duration-300">Schedule</a>
+                <a href="#faq" class="text-gray-300 hover:text-green-400 transition-colors duration-300">FAQ</a>
+                <a href="#register" class="text-gray-300 hover:text-green-400 transition-colors duration-300">Register</a>
+                <a href="#contact" class="text-gray-300 hover:text-green-400 transition-colors duration-300">Contact</a>
+            </div>
+            <button id="mobile-menu-button" class="md:hidden text-white focus:outline-none">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+            </button>
+        </div>
+        <div id="mobile-menu" class="hidden md:hidden px-6 pt-2 pb-4 space-y-2">
+            <a href="#home" class="block text-gray-300 hover:text-green-400 transition-colors duration-300">Home</a>
+            <a href="#about" class="block text-gray-300 hover:text-green-400 transition-colors duration-300">About</a>
+            <a href="#tracks" class="block text-gray-300 hover:text-green-400 transition-colors duration-300">Tracks</a>
+            <a href="#schedule" class="block text-gray-300 hover:text-green-400 transition-colors duration-300">Schedule</a>
+            <a href="#faq" class="block text-gray-300 hover:text-green-400 transition-colors duration-300">FAQ</a>
+            <a href="#register" class="block text-gray-300 hover:text-green-400 transition-colors duration-300">Register</a>
+            <a href="#contact" class="block text-gray-300 hover:text-green-400 transition-colors duration-300">Contact</a>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="relative z-10">
+        <!-- Hero Section -->
+        <section id="home" class="h-screen flex items-center justify-center text-center text-white p-6">
+            <div class="hero-text">
+                <h2 class="text-6xl md:text-8xl font-black uppercase tracking-tighter">
+                    <span class="gradient-text">Hacker's</span> Forest
+                </h2>
+                <p class="mt-4 text-xl md:text-2xl font-light text-gray-300 scroll-reveal">Innovate. Create. Grow.</p>
+                
+                <!-- Countdown Timer -->
+                <div id="countdown" class="countdown-container scroll-reveal reveal-delay-1">
+                    <div class="countdown-item"><span id="days" class="number">0</span><span class="label">Days</span></div>
+                    <div class="countdown-item"><span id="hours" class="number">0</span><span class="label">Hours</span></div>
+                    <div class="countdown-item"><span id="minutes" class="number">0</span><span class="label">Minutes</span></div>
+                    <div class="countdown-item"><span id="seconds" class="number">0</span><span class="label">Seconds</span></div>
+                </div>
+
+                <a href="#register" class="inline-block submit-btn text-white font-bold py-3 px-8 rounded-lg text-lg scroll-reveal reveal-delay-2">
+                    Register Now
+                </a>
+            </div>
+            <div class="absolute bottom-10 left-1/2 -translate-x-1/2">
+                <div class="w-6 h-10 border-2 border-gray-400 rounded-full flex justify-center p-1">
+                    <div class="w-1 h-2 bg-gray-400 rounded-full animate-bounce"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Spacer -->
+        <div class="h-[50vh]"></div>
+
+        <!-- About Section -->
+        <section id="about" class="py-20 md:py-32">
+            <div class="container mx-auto px-6">
+                <div class="max-w-4xl mx-auto section-card rounded-2xl p-8 md:p-12">
+                    <h2 class="text-4xl md:text-5xl font-bold text-center mb-8 scroll-reveal">
+                        About <span class="text-green-400">The Hackathon</span>
+                    </h2>
+                    <p class="text-gray-300 text-lg leading-relaxed mb-4 scroll-reveal reveal-delay-1">
+                        Hacker's Forest is a 48-hour innovation marathon where brilliant minds come together to solve real-world problems. Our theme focuses on sustainability, growth, and technology for a better future. Whether you're a seasoned developer, a design prodigy, or a business visionary, this is your platform to branch out and create something impactful.
+                    </p>
+                    <p class="text-gray-300 text-lg leading-relaxed scroll-reveal reveal-delay-2">
+                        We provide the resources, mentorship, and environment you need to cultivate your ideas from a mere seed into a fully-fledged project. Join us and let's grow the future, together.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- When & Where Section -->
+        <section id="dates" class="py-20 md:py-32">
+            <div class="container mx-auto px-6">
+                <h2 class="text-4xl md:text-5xl font-bold text-center mb-16 scroll-reveal">
+                    When & <span class="text-green-400">Where</span>
+                </h2>
+                <div class="max-w-4xl mx-auto grid md:grid-cols-2 gap-8 items-center">
+                    <div class="scroll-reveal reveal-delay-1">
+                        <div class="date-card">
+                            <div class="date-number">17-18</div>
+                            <div class="text-2xl font-bold mt-2">January 2026</div>
+                        </div>
+                    </div>
+                    <div class="text-center md:text-left scroll-reveal reveal-delay-2">
+                        <h3 class="text-3xl font-bold">Institute of Aeronautical Engineering (IARE)</h3>
+                        <p class="text-gray-400 mt-2">
+                            Dundigal, Hyderabad, Telangana 500043
+                            <br>
+                            <a href="https://www.google.com/maps/search/?api=1&query=17.5999321,78.4155366" target="_blank" rel="noopener noreferrer" class="text-green-400 underline hover:text-green-300 transition-colors">
+                                View on Google Maps
+                            </a>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tracks Section -->
+        <section id="tracks" class="py-20 md:py-32">
+            <div class="container mx-auto px-6">
+                <h2 class="text-4xl md:text-5xl font-bold text-center mb-16 scroll-reveal">
+                    Explore The <span class="text-green-400">Tracks</span>
+                </h2>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
+                    <!-- Cards -->
+                    <div class="track-card scroll-reveal"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z" /></svg><h3 class="text-2xl font-bold mt-4">Health & Wellness</h3><p class="text-gray-400 mt-2 text-sm">Innovate for a healthier future and well-being.</p></div>
+                    <div class="track-card scroll-reveal reveal-delay-1"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9.004 9.004 0 008.716-6.747M12 21a9.004 9.004 0 01-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m0 0a8.997 8.997 0 017.843 4.582M12 3a8.997 8.997 0 00-7.843 4.582m15.686 0A11.953 11.953 0 0112 10.5c-2.998 0-5.74-1.1-7.843-2.918m15.686 0A8.959 8.959 0 0121 12c0 .778-.099 1.533-.284 2.253m0 0A17.919 17.919 0 0112 16.5c-3.162 0-6.133-.815-8.716-2.247m0 0A9.015 9.015 0 013 12c0-1.605.42-3.113 1.157-4.418" /></svg><h3 class="text-2xl font-bold mt-4">Social Good</h3><p class="text-gray-400 mt-2 text-sm">Build solutions that empower communities.</p></div>
+                    <div class="track-card scroll-reveal reveal-delay-2"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 16.875h3.375m0 0h3.375m-3.375 0V13.5m0 3.375v3.375M6 10.5h2.25a2.25 2.25 0 002.25-2.25V6a2.25 2.25 0 00-2.25-2.25H6A2.25 2.25 0 003.75 6v2.25A2.25 2.25 0 006 10.5zm0 9.75h2.25A2.25 2.25 0 0010.5 18v-2.25a2.25 2.25 0 00-2.25-2.25H6a2.25 2.25 0 00-2.25 2.25v2.25A2.25 2.25 0 006 20.25zm9.75-9.75H18a2.25 2.25 0 002.25-2.25V6A2.25 2.25 0 0018 3.75h-2.25A2.25 2.25 0 0013.5 6v2.25a2.25 2.25 0 002.25 2.25z" /></svg><h3 class="text-2xl font-bold mt-4">Web 3.0</h3><p class="text-gray-400 mt-2 text-sm">Explore the future of the decentralized web.</p></div>
+                    <div class="track-card scroll-reveal reveal-delay-3"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.286zm0 13.036h.008v.008h-.008v-.008z" /></svg><h3 class="text-2xl font-bold mt-4">Security</h3><p class="text-gray-400 mt-2 text-sm">Create technologies for a safer digital world.</p></div>
+                    <div class="track-card scroll-reveal reveal-delay-4"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M6 12L3.269 3.126A59.768 59.768 0 0121.485 12 59.77 59.77 0 013.27 20.876L5.999 12zm0 0h7.5" /></svg><h3 class="text-2xl font-bold mt-4">Gamify</h3><p class="text-gray-400 mt-2 text-sm">Integrate game mechanics to drive engagement.</p></div>
+                    <div class="track-card scroll-reveal reveal-delay-5"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 18v-5.25m0 0a6.01 6.01 0 001.5-11.25a6.01 6.01 0 00-1.5 11.25z" /><path stroke-linecap="round" stroke-linejoin="round" d="M12 18.75a6.01 6.01 0 00-1.5-11.25a6.01 6.01 0 001.5 11.25z" /></svg><h3 class="text-2xl font-bold mt-4">Open Innovation</h3><p class="text-gray-400 mt-2 text-sm">No limits. Pitch any groundbreaking idea you have.</p></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Schedule Section -->
+        <section id="schedule" class="py-20 md:py-32">
+            <div class="container mx-auto px-6">
+                <div class="max-w-5xl mx-auto section-card rounded-2xl p-8 md:p-12">
+                    <h2 class="text-4xl md:text-5xl font-bold text-center mb-16 scroll-reveal">
+                        Event <span class="text-green-400">Schedule</span>
+                    </h2>
+                    <div class="flex flex-col md:flex-row justify-between gap-12">
+                        <!-- Saturday -->
+                        <div class="w-full scroll-reveal reveal-delay-1">
+                            <h3 class="text-3xl font-bold text-center mb-8 text-green-400 tracking-wider">SATURDAY</h3>
+                            <div class="timeline-container">
+                                <div class="relative mb-6"><div class="absolute top-2 -left-5 w-4 h-4 bg-green-500 rounded-full border-4 border-gray-800"></div><p class="text-gray-400">9:00 AM</p><h4 class="font-semibold text-lg">Check-in</h4></div>
+                                <div class="relative mb-6"><div class="absolute top-2 -left-5 w-4 h-4 bg-green-500 rounded-full border-4 border-gray-800"></div><p class="text-gray-400">10:30 AM</p><h4 class="font-semibold text-lg">Opening Ceremony</h4></div>
+                                <div class="relative mb-6"><div class="absolute top-2 -left-5 w-4 h-4 bg-green-500 rounded-full border-4 border-gray-800"></div><p class="text-gray-400">11:00 AM</p><h4 class="font-semibold text-lg">Hackathon begins</h4></div>
+                                <div class="relative mb-6"><div class="absolute top-2 -left-5 w-4 h-4 bg-green-500 rounded-full border-4 border-gray-800"></div><p class="text-gray-400">1:30 PM</p><h4 class="font-semibold text-lg">Lunch</h4></div>
+                                <div class="relative mb-6"><div class="absolute top-2 -left-5 w-4 h-4 bg-green-500 rounded-full border-4 border-gray-800"></div><p class="text-gray-400">3:00 PM</p><h4 class="font-semibold text-lg">Workshop</h4></div>
+                                <div class="relative mb-6"><div class="absolute top-2 -left-5 w-4 h-4 bg-green-500 rounded-full border-4 border-gray-800"></div><p class="text-gray-400">8:00 PM</p><h4 class="font-semibold text-lg">Mini event</h4></div>
+                                <div class="relative mb-6"><div class="absolute top-2 -left-5 w-4 h-4 bg-green-500 rounded-full border-4 border-gray-800"></div><p class="text-gray-400">9:00 PM</p><h4 class="font-semibold text-lg">Dinner</h4></div>
+                                <div class="relative mb-6"><div class="absolute top-2 -left-5 w-4 h-4 bg-green-500 rounded-full border-4 border-gray-800"></div><p class="text-gray-400">12:00 AM</p><h4 class="font-semibold text-lg">Midnight Snacks & Surprise</h4></div>
+                            </div>
+                        </div>
+                        <!-- Sunday -->
+                        <div class="w-full scroll-reveal reveal-delay-2">
+                            <h3 class="text-3xl font-bold text-center mb-8 text-green-400 tracking-wider">SUNDAY</h3>
+                             <div class="timeline-container">
+                                <div class="relative mb-6"><div class="absolute top-2 -left-5 w-4 h-4 bg-green-500 rounded-full border-4 border-gray-800"></div><p class="text-gray-400">8:00 AM</p><h4 class="font-semibold text-lg">Breakfast</h4></div>
+                                <div class="relative mb-6"><div class="absolute top-2 -left-5 w-4 h-4 bg-green-500 rounded-full border-4 border-gray-800"></div><p class="text-gray-400">11:00 AM</p><h4 class="font-semibold text-lg">Workshop 2</h4></div>
+                                <div class="relative mb-6"><div class="absolute top-2 -left-5 w-4 h-4 bg-green-500 rounded-full border-4 border-gray-800"></div><p class="text-gray-400">1:30 PM</p><h4 class="font-semibold text-lg">Lunch</h4></div>
+                                <div class="relative mb-6"><div class="absolute top-2 -left-5 w-4 h-4 bg-green-500 rounded-full border-4 border-gray-800"></div><p class="text-gray-400">4:00 PM</p><h4 class="font-semibold text-lg">Submissions Due</h4></div>
+                                <div class="relative mb-6"><div class="absolute top-2 -left-5 w-4 h-4 bg-green-500 rounded-full border-4 border-gray-800"></div><p class="text-gray-400">5:00 PM</p><h4 class="font-semibold text-lg">Hackathon ends</h4></div>
+                                <div class="relative mb-6"><div class="absolute top-2 -left-5 w-4 h-4 bg-green-500 rounded-full border-4 border-gray-800"></div><p class="text-gray-400">6:30 PM</p><h4 class="font-semibold text-lg">Closing Ceremony</h4></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ Section -->
+        <section id="faq" class="py-20 md:py-32">
+            <div class="container mx-auto px-6">
+                <div class="max-w-4xl mx-auto section-card rounded-2xl p-8 md:p-12">
+                    <h2 class="text-4xl md:text-5xl font-bold text-center mb-12 scroll-reveal">
+                        Frequently Asked <span class="text-green-400">Questions</span>
+                    </h2>
+                    <div class="space-y-4 scroll-reveal reveal-delay-1">
+                        <!-- FAQ Item 1 -->
+                        <div class="faq-item border-b border-gray-700 pb-4">
+                            <button class="faq-question w-full text-left flex justify-between items-center text-xl font-semibold focus:outline-none">
+                                <span>When and where will Hacker's Forest take place?</span>
+                                <span class="transform transition-transform duration-300">▼</span>
+                            </button>
+                            <div class="faq-answer max-h-0 overflow-hidden transition-all duration-500 ease-in-out">
+                                <p class="pt-4 text-gray-400">Hacker's Forest is scheduled for Winter 2025. The exact dates and venue in Hyderabad, Telangana will be announced soon. Keep an eye on this space for updates!</p>
+                            </div>
+                        </div>
+                        <!-- FAQ Item 2 -->
+                        <div class="faq-item border-b border-gray-700 pb-4">
+                            <button class="faq-question w-full text-left flex justify-between items-center text-xl font-semibold focus:outline-none">
+                                <span>How can I stay updated about Hacker's Forest?</span>
+                                <span class="transform transition-transform duration-300">▼</span>
+                            </button>
+                            <div class="faq-answer max-h-0 overflow-hidden transition-all duration-500 ease-in-out">
+                                <p class="pt-4 text-gray-400">Follow our social media channels linked in the contact section below! We post all major announcements, updates, and sneak peeks there.</p>
+                            </div>
+                        </div>
+                        <!-- FAQ Item 3 -->
+                        <div class="faq-item border-b border-gray-700 pb-4">
+                            <button class="faq-question w-full text-left flex justify-between items-center text-xl font-semibold focus:outline-none">
+                                <span>Will food & stay be provided?</span>
+                                <span class="transform transition-transform duration-300">▼</span>
+                            </button>
+                            <div class="faq-answer max-h-0 overflow-hidden transition-all duration-500 ease-in-out">
+                                <p class="pt-4 text-gray-400">Absolutely! We'll provide all participants with meals, snacks, and beverages throughout the event. We'll also have a designated resting area for you to recharge.</p>
+                            </div>
+                        </div>
+                         <!-- FAQ Item 4 -->
+                        <div class="faq-item border-b border-gray-700 pb-4">
+                            <button class="faq-question w-full text-left flex justify-between items-center text-xl font-semibold focus:outline-none">
+                                <span>Who can participate?</span>
+                                <span class="transform transition-transform duration-300">▼</span>
+                            </button>
+                            <div class="faq-answer max-h-0 overflow-hidden transition-all duration-500 ease-in-out">
+                                <p class="pt-4 text-gray-400">Hacker's Forest is open to all university students, recent graduates, and professionals with a passion for technology and innovation. All skill levels are welcome.</p>
+                            </div>
+                        </div>
+                        <!-- FAQ Item 5 -->
+                        <div class="faq-item border-b border-gray-700 pb-4">
+                            <button class="faq-question w-full text-left flex justify-between items-center text-xl font-semibold focus:outline-none">
+                                <span>Is there any registration fee?</span>
+                                <span class="transform transition-transform duration-300">▼</span>
+                            </button>
+                            <div class="faq-answer max-h-0 overflow-hidden transition-all duration-500 ease-in-out">
+                                <p class="pt-4 text-gray-400">The participation is totally free!</p>
+                            </div>
+                        </div>
+                        <!-- FAQ Item 6 -->
+                        <div class="faq-item border-b border-gray-700 pb-4">
+                            <button class="faq-question w-full text-left flex justify-between items-center text-xl font-semibold focus:outline-none">
+                                <span>What are the team requirements?</span>
+                                <span class="transform transition-transform duration-300">▼</span>
+                            </button>
+                            <div class="faq-answer max-h-0 overflow-hidden transition-all duration-500 ease-in-out">
+                                <p class="pt-4 text-gray-400">You can form teams of 1 to 4 members. If you don't have a team, don't worry! We will have dedicated team-building activities before the hackathon begins.</p>
+                            </div>
+                        </div>
+                        <!-- FAQ Item 7 -->
+                        <div class="faq-item border-b border-gray-700 pb-4">
+                            <button class="faq-question w-full text-left flex justify-between items-center text-xl font-semibold focus:outline-none">
+                                <span>Will travel expenses be covered?</span>
+                                <span class="transform transition-transform duration-300">▼</span>
+                            </button>
+                            <div class="faq-answer max-h-0 overflow-hidden transition-all duration-500 ease-in-out">
+                                <p class="pt-4 text-gray-400">Unfortunately, we are unable to provide travel reimbursements for this event. We encourage you to seek grants from your home institution.</p>
+                            </div>
+                        </div>
+                        <!-- FAQ Item 8 -->
+                        <div class="faq-item border-b border-gray-700 pb-4">
+                            <button class="faq-question w-full text-left flex justify-between items-center text-xl font-semibold focus:outline-none">
+                                <span>I have more questions.</span>
+                                <span class="transform transition-transform duration-300">▼</span>
+                            </button>
+                            <div class="faq-answer max-h-0 overflow-hidden transition-all duration-500 ease-in-out">
+                                <p class="pt-4 text-gray-400">Please feel free to reach out to us at <a href="mailto:sujaytadikonda10@gmail.com" class="text-green-400 underline">sujaytadikonda10@gmail.com</a> or via our social media channels. We're happy to help!</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Registration Section -->
+        <section id="register" class="py-20 md:py-32">
+            <div class="container mx-auto px-6 text-center">
+                 <div class="max-w-2xl mx-auto section-card rounded-2xl p-8 md:p-12">
+                     <h2 class="text-4xl md:text-5xl font-bold text-center mb-8 scroll-reveal">
+                        Register for <span class="text-green-400">Hacker's Forest</span>
+                    </h2>
+                    <p class="text-gray-300 text-lg leading-relaxed mb-8 scroll-reveal reveal-delay-1">
+                        Registrations are now open! Click the button below to secure your spot via Luma.
+                    </p>
+                    <div class="scroll-reveal reveal-delay-2">
+                        <a
+                          href="https://luma.com/event/evt-yFNofrFTyBFAHL6"
+                          class="luma-checkout--button submit-btn inline-block text-white font-bold py-4 px-8 rounded-lg text-lg"
+                          data-luma-action="checkout"
+                          data-luma-event-id="evt-yFNofrFTyBFAHL6">
+                          Register for Event</a>
+                    </div>
+                 </div>
+            </div>
+        </section>
+        
+        <!-- Contact Us Section -->
+        <section id="contact" class="pb-20 md:pb-32">
+            <div class="container mx-auto px-6">
+                 <div class="max-w-2xl mx-auto section-card rounded-2xl p-8 md:p-12">
+                     <h2 class="text-4xl md:text-5xl font-bold text-center mb-4 scroll-reveal">
+                        Get In <span class="text-green-400">Touch</span>
+                    </h2>
+                    <p class="text-center text-gray-400 scroll-reveal reveal-delay-1">Have questions or want to partner with us? Reach out!</p>
+                    <div class="mt-8 text-center space-y-4 text-lg scroll-reveal reveal-delay-2">
+                        <p><a href="mailto:sujaytadikonda10@gmail.com" class="text-gray-300 hover:text-green-400 transition-colors">sujaytadikonda10@gmail.com</a></p>
+                        <p><a href="tel:+91 6304082618" class="text-gray-300 hover:text-green-400 transition-colors">+91 6304082618</a></p>
+                    </div>
+                    <div class="mt-10 flex justify-center space-x-8 scroll-reveal reveal-delay-3">
+                        <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" class="text-gray-400 hover:text-green-400 transition-transform hover:scale-110">
+                            <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12.315 2c2.43 0 2.784.013 3.808.06 1.064.049 1.791.218 2.427.465a4.902 4.902 0 012.153 1.153 4.902 4.902 0 011.153 2.153c.247.636.416 1.363.465 2.427.048 1.024.06 1.378.06 3.808s-.012 2.784-.06 3.808c-.049 1.064-.218 1.791-.465 2.427a4.902 4.902 0 01-1.153 2.153 4.902 4.902 0 01-2.153 1.153c-.636.247-1.363.416-2.427.465-1.024.048-1.378.06-3.808.06s-2.784-.012-3.808-.06c-1.064-.049-1.791-.218-2.427-.465a4.902 4.902 0 01-2.153-1.153 4.902 4.902 0 01-1.153-2.153c-.247-.636-.416-1.363-.465-2.427-.048-1.024-.06-1.378-.06-3.808s.012-2.784.06-3.808c.049-1.064.218-1.791.465-2.427a4.902 4.902 0 011.153-2.153A4.902 4.902 0 016.08 2.525c.636-.247 1.363-.416 2.427-.465C9.53 2.013 9.884 2 12.315 2zm-1.043 13.882a4.133 4.133 0 110-8.266 4.133 4.133 0 010 8.266zm0-10.165a6.032 6.032 0 100 12.064 6.032 6.032 0 000-12.064zm5.83-2.223a1.432 1.432 0 11-2.864 0 1.432 1.432 0 012.864 0z" clip-rule="evenodd" /></svg>
+                        </a>
+                        <a href="https://wa.me/911234567890" target="_blank" rel="noopener noreferrer" class="text-gray-400 hover:text-green-400 transition-transform hover:scale-110">
+                           <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm4.52 12.48c-.26.49-1.54 1.2-1.8 1.25s-.33.02-.7-.14-.72-.26-2.1-1.32c-1.05-.8-1.76-1.89-2-2.23s-.26-.56-.05-.84l.41-.49c.12-.14.28-.24.42-.4.14-.14.16-.24.1-.42l-.16-.38c-.12-.28-.24-.56-.35-.84s-.2-.24-.32-.24-.28-.02-.42 0c-.14 0-.35.1-.51.24s-.54.51-.7 1.25-.26 1.41-.07 2.23.8 1.41 1.76 2.37c1.34 1.36 2.58 1.94 3.63 2.23.86.24 1.5.16 1.96.12.51-.05 1.54-.62 1.76-1.21s.22-.98.16-1.12-.2-.22-.42-.32z"/></svg>
+                        </a>
+                    </div>
+                 </div>
+            </div>
+        </section>
+
+        <!-- Spacer before footer -->
+        <div class="h-[25vh]"></div>
+    </div>
+    
+    <!-- Footer -->
+    <footer class="relative z-20 py-8 text-center text-gray-400 text-sm">
+        <p>&copy; 2025 Hacker's Forest. All Rights Reserved.</p>
+        <p class="mt-2">Designed with passion.</p>
+    </footer>
+
+    <script id="luma-checkout" src="https://embed.lu.ma/checkout-button.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenuButton.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+            
+            const bg1 = document.getElementById('bg-1');
+            const bg2 = document.getElementById('bg-2');
+            const bg3 = document.getElementById('bg-3');
+            const allBgs = [bg1, bg2, bg3];
+            const heroText = document.querySelector('.hero-text');
+
+            // Countdown Timer Logic
+            const countDownDate = new Date("Jan 17, 2026 00:00:00").getTime();
+            const countdownFunction = setInterval(function() {
+                const now = new Date().getTime();
+                const distance = countDownDate - now;
+
+                const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+                document.getElementById("days").innerText = days;
+                document.getElementById("hours").innerText = hours;
+                document.getElementById("minutes").innerText = minutes;
+                document.getElementById("seconds").innerText = seconds;
+
+                if (distance < 0) {
+                    clearInterval(countdownFunction);
+                    document.getElementById("countdown").innerHTML = "<h3 class='text-2xl text-green-400 font-bold'>The Event is Live!</h3>";
+                }
+            }, 1000);
+
+
+            window.addEventListener('scroll', () => {
+                const scrollY = window.scrollY;
+                const windowHeight = window.innerHeight;
+                
+                heroText.style.transform = `translateY(${scrollY * 0.4}px)`;
+                heroText.style.opacity = 1 - (scrollY / (windowHeight / 1.5));
+                
+                const aboutSection = document.getElementById('about');
+                const tracksSection = document.getElementById('tracks');
+                const scheduleSection = document.getElementById('schedule');
+
+                const aboutTop = aboutSection.offsetTop - windowHeight * 0.5;
+                const tracksTop = tracksSection.offsetTop - windowHeight * 0.5;
+                const scheduleTop = scheduleSection.offsetTop - windowHeight * 0.5;
+                
+                allBgs.forEach(bg => {
+                    bg.style.transform = `scale(${1 + scrollY / 5000})`;
+                });
+
+                if (scrollY < aboutTop) {
+                    document.body.style.backgroundColor = '#0a0a0a';
+                    bg1.style.opacity = 1;
+                    bg2.style.opacity = 0;
+                    bg3.style.opacity = 0;
+                } else if (scrollY >= aboutTop && scrollY < tracksTop) {
+                    document.body.style.backgroundColor = '#1a202c';
+                    bg1.style.opacity = 0;
+                    bg2.style.opacity = 1;
+                    bg3.style.opacity = 0;
+                } else {
+                    document.body.style.backgroundColor = '#2d3748';
+                    bg1.style.opacity = 0;
+                    bg2.style.opacity = 0;
+                    bg3.style.opacity = 1;
+                }
+            });
+
+            const scrollElements = document.querySelectorAll('.scroll-reveal');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, {
+                threshold: 0.1
+            });
+
+            scrollElements.forEach(el => observer.observe(el));
+
+            const faqItems = document.querySelectorAll('.faq-item');
+            faqItems.forEach(item => {
+                const question = item.querySelector('.faq-question');
+                const answer = item.querySelector('.faq-answer');
+                const icon = question.querySelector('span:last-child');
+
+                question.addEventListener('click', () => {
+                    const isOpen = answer.classList.contains('open');
+
+                    // Close all other answers
+                    faqItems.forEach(otherItem => {
+                        otherItem.querySelector('.faq-answer').classList.remove('open');
+                        otherItem.querySelector('.faq-answer').style.maxHeight = '0px';
+                        otherItem.querySelector('.faq-question span:last-child').style.transform = 'rotate(0deg)';
+                    });
+
+                    if (!isOpen) {
+                        answer.classList.add('open');
+                        answer.style.maxHeight = answer.scrollHeight + 'px';
+                        icon.style.transform = 'rotate(180deg)';
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
+
+
+
